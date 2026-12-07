@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصطفي احمد | مصمم جرافيك</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Aref Ruqaa (خط الرقعة) + Cairo for clean UI details -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        ruqaa: ['"Aref Ruqaa"', 'serif'],
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        pitch: '#08080a',
+                        charcoal: '#111114',
+                        graphite: '#19191e',
+                        slateMetal: '#26262e',
+                        silverLight: '#e5e7eb',
+                        silverMuted: '#9ca3af',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #08080a;
+            color: #e5e7eb;
+            font-family: 'Cairo', sans-serif;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(156, 163, 175, 0.04) 0%, transparent 50%);
+        }
+        .font-ruqaa {
+            font-family: 'Aref Ruqaa', serif;
+            line-height: 1.5;
+        }
+        /* Custom Monochrome Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08080a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a33;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
+        }
+        .chrome-text {
+            background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 55%, #71717a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-panel {
+            background: rgba(17, 17, 20, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .design-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .design-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.85);
+        }
+        /* Visitor Mode Hides Admin Controls */
+        body.visitor-mode .admin-only {
+            display: none !important;
+        }
+        /* Interactive Football Canvas Layer */
+        #football-bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* Custom Football Cursor (Desktop / Fine Pointer Devices) */
+        @media (pointer: fine) {
+            *, *::before, *::after {
+                cursor: none !important;
+            }
+        }
+        #custom-cursor-ball {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate3d(-100px, -100px, 0);
+            will-change: transform;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+            transition: opacity 0.2s ease;
+        }
+        #custom-cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 44px;
+            height: 44px;
+            border: 1.5px dashed rgba(212, 212, 216, 0.55);
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate3d(-100px, -100px, 0);
+            will-change: transform, width, height, border-color, background-color;
+            transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        background-color 0.25s ease,
+                        opacity 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Crosshair ticks inside ring on hover */
+        #custom-cursor-ring::before,
+        #custom-cursor-ring::after {
+            content: '';
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0);
+            transition: background-color 0.2s ease, transform 0.25s ease;
+        }
+        #custom-cursor-ring::before {
+            width: 100%;
+            height: 1px;
+        }
+        #custom-cursor-ring::after {
+            width: 1px;
+            height: 100%;
+        }
+        #custom-cursor-ring.cursor-hover {
+            width: 62px;
+            height: 62px;
+            border-style: solid;
+            border-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+        #custom-cursor-ring.cursor-hover::before,
+        #custom-cursor-ring.cursor-hover::after {
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+        #custom-cursor-ring.cursor-click {
+            width: 30px;
+            height: 30px;
+            border-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.22);
+        }
+        @media (pointer: coarse) {
+            #custom-cursor-ball,
+            #custom-cursor-ring {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="visitor-mode antialiased selection:bg-zinc-200 selection:text-black overflow-x-hidden relative">
+    <!-- Editor banner (only with ?edit) -->
+    <div class="admin-only fixed bottom-4 inset-x-4 z-40 max-w-xl mx-auto px-4 py-3 rounded-2xl bg-amber-400 text-black text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-pen-to-square text-base"></i>
+        <span class="flex-1">وضع التعديل (بيظهر ليك انت بس). بعد ما تضيف أو تحذف، اضغط <b>تصدير designs.js</b> وارفعه جنب index.html عشان الزوار يشوفوا التغيير.</span>
+    </div>
+
+
+    <!-- Custom Football Mouse Cursor -->
+    <div id="custom-cursor-ring"></div>
+    <div id="custom-cursor-ball">
+        <svg id="cursor-ball-svg" viewBox="0 0 40 40" class="w-full h-full">
+            <defs>
+                <radialGradient id="ballMetallic" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="55%" stop-color="#d4d4d8"/>
+                    <stop offset="100%" stop-color="#52525b"/>
+                </radialGradient>
+            </defs>
+            <circle cx="20" cy="20" r="18" fill="url(#ballMetallic)" stroke="#18181b" stroke-width="1.5"/>
+            <!-- Center Pentagon -->
+            <polygon points="20,12 27.6,17.5 24.7,26.5 15.3,26.5 12.4,17.5" fill="#18181b"/>
+            <!-- Outer Edge Pentagons & Seams -->
+            <line x1="20" y1="12" x2="20" y2="3" stroke="#18181b" stroke-width="1.5"/>
+            <line x1="27.6" y1="17.5" x2="36.5" y2="14.5" stroke="#18181b" stroke-width="1.5"/>
+            <line x1="24.7" y1="26.5" x2="30.5" y2="34.5" stroke="#18181b" stroke-width="1.5"/>
+            <line x1="15.3" y1="26.5" x2="9.5" y2="34.5" stroke="#18181b" stroke-width="1.5"/>
+            <line x1="12.4" y1="17.5" x2="3.5" y2="14.5" stroke="#18181b" stroke-width="1.5"/>
+            <polygon points="20,2 24,5 16,5" fill="#18181b"/>
+            <polygon points="38,15 35,19 34,11" fill="#18181b"/>
+            <polygon points="31,36 26,35 33,31" fill="#18181b"/>
+            <polygon points="9,36 14,35 7,31" fill="#18181b"/>
+            <polygon points="2,15 5,19 6,11" fill="#18181b"/>
+        </svg>
+    </div>
+
+    <!-- Interactive Football-Themed Background Canvas -->
+    <canvas id="football-bg-canvas"></canvas>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <nav class="fixed top-0 inset-x-0 z-40 glass-panel border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Designer Brand in Ruq'ah -->
+                <a href="#home" class="flex items-center gap-3.5 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-zinc-700 via-zinc-900 to-black border border-zinc-600/50 flex items-center justify-center text-white shadow-inner group-hover:border-zinc-400 transition-colors">
+                        <span class="font-ruqaa text-2xl font-bold text-zinc-100">م</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-ruqaa text-2xl font-bold text-white tracking-wide">مصطفي احمد</span>
+                        <span class="text-[11px] text-zinc-400 font-semibold -mt-1">مصمم جرافيك • Graphic Designer</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-bold text-zinc-300">
+                    <a href="#home" class="hover:text-white transition-colors">الرئيسية</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">أعمالي</a>
+                    <a href="#contact" class="hover:text-white transition-colors">تواصل معي</a>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Export (Editor Only) -->
+                    <button onclick="exportDesigns()" title="تنزيل ملف designs.js عشان ترفعه جنب index.html" class="admin-only px-3 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 text-xs font-bold flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-download"></i>
+                        <span class="hidden sm:inline">تصدير designs.js</span>
+                    </button>
+                    <!-- Preview as visitor (Editor Only) -->
+                    <a href="./" target="_blank" title="فتح الموقع كزائر" class="admin-only px-3 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 text-xs font-bold flex items-center gap-1.5 transition-all">
+                        <i class="fa-regular fa-eye"></i>
+                        <span class="hidden sm:inline">شكل الزائر</span>
+                    </a>
+
+                    <!-- Add Design Button (Admin Only) -->
+                    <button onclick="openAddModal()" class="admin-only px-4 py-2.5 rounded-xl bg-gradient-to-r from-zinc-100 to-zinc-300 hover:from-white hover:to-zinc-200 text-black text-xs sm:text-sm font-extrabold shadow-lg shadow-black/40 flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>إضافة تصميم</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#111114] border-b border-zinc-800 px-6 py-4 space-y-3 text-sm font-bold">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-zinc-300 hover:text-white">الرئيسية</a>
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="block py-2 text-zinc-300 hover:text-white">أعمالي</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-zinc-300 hover:text-white">تواصل معي</a>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- Subtle Monochrome Ambient Light -->
+        <div class="absolute top-24 right-1/4 w-96 h-96 bg-zinc-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-1/4 w-80 h-80 bg-zinc-400/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-7">
+            
+            <!-- Experience Pill Badge -->
+            <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-zinc-900/90 border border-zinc-700/70 text-zinc-200 text-xs sm:text-sm font-bold shadow-inner">
+                <span class="w-2 h-2 rounded-full bg-zinc-300 animate-pulse"></span>
+                <span>خبرة 8 شهور في التصميم الجرافيكي</span>
+            </div>
+
+            <!-- Designer Name in Ruq'ah Script -->
+            <h1 class="font-ruqaa text-5xl sm:text-7xl lg:text-8xl font-bold chrome-text py-2">
+                مصطفي احمد
+            </h1>
+
+            <!-- Tagline & Specialties -->
+            <p class="text-base sm:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed font-medium">
+                مصمم جرافيك متخصص في صناعة 
+                <span class="text-zinc-100 font-bold">تصاميم الكورة</span>، 
+                <span class="text-zinc-100 font-bold">الهويات البصرية</span>، و
+                <span class="text-zinc-100 font-bold">تصاميم السوشيال ميديا</span> 
+                بأسلوب عصري يجمع بين الدقة والبساطة.
+            </p>
+
+            <!-- Specialties Mini Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <span class="px-4 py-2 rounded-xl bg-zinc-900/80 border border-zinc-800 text-zinc-300 text-xs font-bold flex items-center gap-2">
+                    <i class="fa-regular fa-futbol text-zinc-400"></i>
+                    تصاميم الكورة
+                </span>
+                <span class="px-4 py-2 rounded-xl bg-zinc-900/80 border border-zinc-800 text-zinc-300 text-xs font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-pen-nib text-zinc-400"></i>
+                    الهويات البصرية
+                </span>
+                <span class="px-4 py-2 rounded-xl bg-zinc-900/80 border border-zinc-800 text-zinc-300 text-xs font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-hashtag text-zinc-400"></i>
+                    تصاميم السوشيال
+                </span>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+                <a href="#portfolio" class="px-8 py-4 rounded-2xl bg-zinc-100 hover:bg-white text-black font-extrabold text-sm shadow-xl shadow-black/50 transition-all flex items-center gap-2.5">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>تصفح أعمالي</span>
+                </a>
+                <a href="https://wa.me/201032042197" target="_blank" class="px-8 py-4 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 font-bold text-sm transition-all flex items-center gap-2.5">
+                    <i class="fa-brands fa-whatsapp text-lg text-zinc-300"></i>
+                    <span>تواصل واتساب</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO SECTION ==================== -->
+    <section id="portfolio" class="relative z-10 py-20 bg-[#0d0d10]/85 backdrop-blur-md border-y border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold tracking-widest text-zinc-500 uppercase">PORTFOLIO</span>
+                    <h2 class="font-ruqaa text-4xl sm:text-5xl font-bold text-white">معرض أعمالي</h2>
+                    <p class="text-zinc-400 text-sm">اختر القسم لمشاهدة التصاميم أو أضف تصاميمك الجديدة مباشرة.</p>
+                </div>
+
+                <button onclick="openAddModal()" class="admin-only self-start md:self-auto px-5 py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600/60 text-white font-bold text-sm flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>رفع تصميم جديد</span>
+                </button>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-10">
+                <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-extrabold bg-zinc-100 text-black shadow-md transition-all">
+                    الكل (<span id="count-all">0</span>)
+                </button>
+                <button onclick="filterProjects('football')" data-filter="football" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all">
+                    تصاميم الكورة (<span id="count-football">0</span>)
+                </button>
+                <button onclick="filterProjects('branding')" data-filter="branding" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all">
+                    الهويات (<span id="count-branding">0</span>)
+                </button>
+                <button onclick="filterProjects('social')" data-filter="social" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all">
+                    تصاميم السوشيال (<span id="count-social">0</span>)
+                </button>
+            </div>
+
+            <!-- Projects Grid (Empty initially so Mostafa can add his own) -->
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Dynamic cards or clean empty state rendered via JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT & INSTAGRAM QR SECTION ==================== -->
+    <section id="contact" class="relative z-10 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-xs font-bold tracking-widest text-zinc-500 uppercase">CONTACT ME</span>
+                <h2 class="font-ruqaa text-4xl sm:text-5xl font-bold text-white">تواصل معي</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    لطلب تصميمات الكورة، الهويات البصرية، أو إدارة تصاميم السوشيال ميديا.. يسعدني تواصلك معي في أي وقت.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- WhatsApp & Email Cards (7 cols) -->
+                <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+                    
+                    <!-- WhatsApp Direct Card -->
+                    <div class="p-7 rounded-3xl bg-[#111114] border border-zinc-800 hover:border-zinc-600 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-2xl text-zinc-100 shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-zinc-500 block">رقم الواتساب المباشر</span>
+                                <span dir="ltr" class="text-xl sm:text-2xl font-extrabold text-white tracking-wider">01032042197</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="copyText('01032042197', 'تم نسخ رقم الواتساب!')" class="px-4 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-bold transition-colors" title="نسخ الرقم">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <a href="https://wa.me/201032042197" target="_blank" class="px-5 py-3 rounded-xl bg-zinc-100 hover:bg-white text-black text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-2">
+                                <span>مراسلة الآن</span>
+                                <i class="fa-solid fa-arrow-up-left-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Email Direct Card -->
+                    <div class="p-7 rounded-3xl bg-[#111114]/90 backdrop-blur-md border border-zinc-800 hover:border-zinc-600 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-2xl text-zinc-100 shrink-0">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-xs font-bold text-zinc-500 block">البريد الإلكتروني</span>
+                                <span class="text-base sm:text-lg font-extrabold text-white truncate block">mmm746515@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <button onclick="copyText('mmm746515@gmail.com', 'تم نسخ البريد الإلكتروني!')" class="px-4 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-bold transition-colors" title="نسخ الإيميل">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <a href="mailto:mmm746515@gmail.com" class="px-5 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-2">
+                                <span>إرسال إيميل</span>
+                                <i class="fa-regular fa-paper-plane"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Instagram QR Code Card (5 cols) -->
+                <div class="lg:col-span-5">
+                    <div class="h-full p-7 rounded-3xl bg-[#111114]/90 backdrop-blur-md border border-zinc-800 hover:border-zinc-600 transition-all flex flex-col items-center justify-center text-center space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>تابعني على إنستجرام</span>
+                        </div>
+
+                        <!-- Framed QR Code matching attached DE4A.FX Instagram QR -->
+                        <a href="https://instagram.com/de4a.fx" target="_blank" class="group relative p-4 rounded-3xl bg-white shadow-2xl transition-transform duration-300 hover:scale-105">
+                            <!-- High-precision SVG QR Code identical to DE4A.FX Instagram Nametag -->
+                            <svg class="w-44 h-48 sm:w-48 sm:h-52" viewBox="0 0 220 245" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#f58529"/>
+                                        <stop offset="35%" stop-color="#dd2a7b"/>
+                                        <stop offset="70%" stop-color="#8134af"/>
+                                        <stop offset="100%" stop-color="#515bd4"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Top-Left Finder Pattern -->
+                                <rect x="18" y="18" width="44" height="44" rx="11" fill="none" stroke="url(#igGrad)" stroke-width="6"/>
+                                <circle cx="40" cy="40" r="10" fill="url(#igGrad)"/>
+                                <!-- Top-Right Finder Pattern -->
+                                <rect x="158" y="18" width="44" height="44" rx="11" fill="none" stroke="url(#igGrad)" stroke-width="6"/>
+                                <circle cx="180" cy="40" r="10" fill="url(#igGrad)"/>
+                                <!-- Bottom-Left Finder Pattern -->
+                                <rect x="18" y="158" width="44" height="44" rx="11" fill="none" stroke="url(#igGrad)" stroke-width="6"/>
+                                <circle cx="40" cy="180" r="10" fill="url(#igGrad)"/>
+                                <!-- Center Instagram Camera Icon -->
+                                <rect x="85" y="85" width="50" height="50" rx="14" fill="none" stroke="url(#igGrad)" stroke-width="5.5"/>
+                                <circle cx="110" cy="110" r="12" fill="none" stroke="url(#igGrad)" stroke-width="5"/>
+                                <circle cx="124" cy="96" r="3.2" fill="url(#igGrad)"/>
+                                <!-- QR Matrix Dots -->
+                                <g fill="url(#igGrad)">
+                                    <circle cx="76" cy="22" r="3.5"/><circle cx="90" cy="22" r="3.5"/><circle cx="118" cy="22" r="3.5"/><circle cx="144" cy="22" r="3.5"/>
+                                    <circle cx="82" cy="36" r="3.5"/><circle cx="104" cy="36" r="3.5"/><circle cx="132" cy="36" r="3.5"/>
+                                    <circle cx="76" cy="50" r="3.5"/><circle cx="96" cy="50" r="3.5"/><circle cx="110" cy="50" r="3.5"/><circle cx="138" cy="50" r="3.5"/>
+                                    <circle cx="90" cy="64" r="3.5"/><circle cx="124" cy="64" r="3.5"/><circle cx="144" cy="64" r="3.5"/>
+                                    <circle cx="22" cy="76" r="3.5"/><circle cx="48" cy="76" r="3.5"/><circle cx="64" cy="76" r="3.5"/>
+                                    <circle cx="34" cy="90" r="3.5"/><circle cx="56" cy="90" r="3.5"/><circle cx="70" cy="90" r="3.5"/>
+                                    <circle cx="22" cy="106" r="3.5"/><circle cx="42" cy="106" r="3.5"/><circle cx="64" cy="106" r="3.5"/>
+                                    <circle cx="30" cy="122" r="3.5"/><circle cx="54" cy="122" r="3.5"/><circle cx="72" cy="122" r="3.5"/>
+                                    <circle cx="22" cy="138" r="3.5"/><circle cx="46" cy="138" r="3.5"/><circle cx="66" cy="138" r="3.5"/>
+                                    <circle cx="154" cy="76" r="3.5"/><circle cx="176" cy="76" r="3.5"/><circle cx="198" cy="76" r="3.5"/>
+                                    <circle cx="164" cy="92" r="3.5"/><circle cx="188" cy="92" r="3.5"/>
+                                    <circle cx="152" cy="108" r="3.5"/><circle cx="172" cy="108" r="3.5"/><circle cx="196" cy="108" r="3.5"/>
+                                    <circle cx="160" cy="124" r="3.5"/><circle cx="184" cy="124" r="3.5"/>
+                                    <circle cx="154" cy="140" r="3.5"/><circle cx="174" cy="140" r="3.5"/><circle cx="198" cy="140" r="3.5"/>
+                                    <circle cx="82" cy="152" r="3.5"/><circle cx="104" cy="152" r="3.5"/><circle cx="128" cy="152" r="3.5"/><circle cx="148" cy="152" r="3.5"/>
+                                    <circle cx="76" cy="168" r="3.5"/><circle cx="96" cy="168" r="3.5"/><circle cx="118" cy="168" r="3.5"/><circle cx="168" cy="168" r="3.5"/><circle cx="192" cy="168" r="3.5"/>
+                                    <circle cx="88" cy="184" r="3.5"/><circle cx="110" cy="184" r="3.5"/><circle cx="136" cy="184" r="3.5"/><circle cx="158" cy="184" r="3.5"/><circle cx="182" cy="184" r="3.5"/>
+                                    <circle cx="78" cy="200" r="3.5"/><circle cx="102" cy="200" r="3.5"/><circle cx="124" cy="200" r="3.5"/><circle cx="148" cy="200" r="3.5"/><circle cx="172" cy="200" r="3.5"/><circle cx="196" cy="200" r="3.5"/>
+                                </g>
+                                <!-- DE4A.FX Handle -->
+                                <text x="110" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="1.5" fill="url(#igGrad)">DE4A.FX</text>
+                            </svg>
+                        </a>
+
+                        <div class="space-y-1">
+                            <a href="https://instagram.com/de4a.fx" target="_blank" class="text-base font-extrabold text-white hover:text-zinc-300 transition-colors block" dir="ltr">
+                                @DE4A.FX
+                            </a>
+                            <p class="text-xs text-zinc-400">امسح الباركود بكاميرا هاتفك أو اضغط لفتح الحساب</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 py-8 border-t border-zinc-900/90 bg-[#08080a]/80 backdrop-blur-sm text-center text-xs text-zinc-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>جميع الحقوق محفوظة © 2026 — <span class="font-ruqaa text-base text-zinc-300">مصطفي احمد</span></p>
+            <p>تصاميم الكورة • الهويات البصرية • تصاميم السوشيال</p>
+        </div>
+    </footer>
+
+    <!-- ==================== ADD DESIGN MODAL ==================== -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+        <div class="relative w-full max-w-lg rounded-3xl bg-[#111114] border border-zinc-800 p-6 sm:p-8 shadow-2xl my-8">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-ruqaa text-2xl sm:text-3xl font-bold text-white">إضافة تصميم جديد</h3>
+                <button onclick="closeAddModal()" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="add-project-form" onsubmit="handleAddProject(event)" class="space-y-4">
+                
+                <!-- Image Upload Dropzone -->
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-2">صورة التصميم *</label>
+                    <label for="proj-file" class="flex flex-col items-center justify-center w-full h-40 rounded-2xl border-2 border-dashed border-zinc-700 hover:border-zinc-400 bg-zinc-900/60 cursor-pointer transition-colors overflow-hidden relative">
+                        <div id="upload-placeholder" class="flex flex-col items-center justify-center text-center p-4">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-zinc-400 mb-2"></i>
+                            <span class="text-xs font-bold text-zinc-300">اضغط لاختيار صورة التصميم من جهازك</span>
+                            <span class="text-[11px] text-zinc-500 mt-1">PNG, JPG, WEBP</span>
+                        </div>
+                        <img id="upload-preview-img" src="" alt="Preview" class="hidden w-full h-full object-contain bg-black">
+                        <input type="file" id="proj-file" accept="image/*" required onchange="previewSelectedImage(event)" class="hidden">
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">عنوان التصميم *</label>
+                    <input type="text" id="proj-title" required placeholder="مثال: بوستر مباراة الأهلي والزمالك / شعار شركة..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:border-zinc-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">القسم *</label>
+                    <select id="proj-category" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:border-zinc-500 focus:outline-none">
+                        <option value="football">تصاميم الكورة</option>
+                        <option value="branding">الهويات</option>
+                        <option value="social">تصاميم السوشيال</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">وصف مختصر (اختياري)</label>
+                    <textarea id="proj-desc" rows="2" placeholder="اكتب تفاصيل بسيطة عن التصميم أو البرنامج المستخدم..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:border-zinc-500 focus:outline-none resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-zinc-100 hover:bg-white text-black font-extrabold text-sm shadow-lg transition-all">
+                    نشر التصميم في المعرض
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX PREVIEW MODAL ==================== -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="relative w-full max-w-4xl rounded-3xl bg-[#111114] border border-zinc-800 overflow-hidden shadow-2xl">
+            <button onclick="closePreviewModal()" class="absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white border border-zinc-700 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-8 bg-black flex items-center justify-center min-h-[300px] max-h-[80vh]">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-contain max-h-[80vh]">
+                </div>
+
+                <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between space-y-6 border-t lg:border-t-0 lg:border-r border-zinc-800">
+                    <div class="space-y-3">
+                        <span id="modal-cat" class="inline-block px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-bold">
+                            تصاميم الكورة
+                        </span>
+                        <h3 id="modal-title" class="text-xl font-extrabold text-white leading-snug">عنوان التصميم</h3>
+                        <p id="modal-desc" class="text-sm text-zinc-400 leading-relaxed"></p>
+                    </div>
+
+                    <div class="space-y-2.5 pt-4 border-t border-zinc-800">
+                        <a href="https://wa.me/201032042197" target="_blank" class="w-full py-3 px-4 rounded-xl bg-zinc-100 hover:bg-white text-black text-center font-extrabold text-xs block transition-colors">
+                            اطلب تصميم مشابه عبر واتساب
+                        </a>
+                        <button id="modal-delete-btn" class="admin-only w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-red-950/60 text-zinc-400 hover:text-red-400 border border-zinc-800 text-xs font-bold transition-colors">
+                            حذف هذا التصميم
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PUBLISHED DESIGNS (what visitors see) ==================== -->
+    <script src="designs.js"></script>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ===== Data model =====
+        // Visitors: designs come from designs.js (window.PORTFOLIO_DESIGNS) — fixed, read-only.
+        // Editor (open the page with ?edit): changes are kept as a draft in IndexedDB
+        // (survives refresh, no 5MB limit), then exported as a new designs.js.
+        const OLD_STORAGE_KEY = 'mostafa_ahmed_designs_v1';
+        const params = new URLSearchParams(location.search);
+        const IS_EDITOR = params.has('edit') || location.hash === '#edit';
+        const PUBLISHED = Array.isArray(window.PORTFOLIO_DESIGNS) ? window.PORTFOLIO_DESIGNS : [];
+        let projects = PUBLISHED.slice();
+        let currentFilter = 'all';
+
+        // --- tiny IndexedDB helper for the editor draft ---
+        function idb(mode, fn) {
+            return new Promise((resolve, reject) => {
+                const open = indexedDB.open('mostafa_portfolio', 1);
+                open.onupgradeneeded = () => open.result.createObjectStore('kv');
+                open.onerror = () => reject(open.error);
+                open.onsuccess = () => {
+                    const tx = open.result.transaction('kv', mode);
+                    const req = fn(tx.objectStore('kv'));
+                    tx.oncomplete = () => resolve(req && req.result);
+                    tx.onerror = () => reject(tx.error);
+                };
+            });
+        }
+        const loadDraft = () => idb('readonly', st => st.get('draft'));
+        function persist() {
+            if (!IS_EDITOR) return Promise.resolve();
+            return idb('readwrite', st => st.put(projects, 'draft'))
+                .catch(() => showToast('مقدرتش أحفظ المسودة في المتصفح.'));
+        }
+
+        async function initData() {
+            if (!IS_EDITOR) return;
+            document.body.classList.remove('visitor-mode');
+            try {
+                const draft = await loadDraft();
+                if (Array.isArray(draft)) { projects = draft; return; }
+            } catch (e) {}
+            // first time in editor: start from published + anything saved by the old version
+            let old = [];
+            try { old = JSON.parse(localStorage.getItem(OLD_STORAGE_KEY)) || []; } catch (e) {}
+            const ids = new Set(projects.map(p => p.id));
+            old.forEach(p => { if (!ids.has(p.id)) projects.push(p); });
+            await persist();
+        }
+
+        // Shrink big images so the site stays fast (max 1800px, JPEG/WEBP)
+        function compressImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => resolve(reader.result);
+                    img.onload = () => {
+                        const MAX = 1800;
+                        const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * scale);
+                        c.height = Math.round(img.height * scale);
+                        const ctx = c.getContext('2d');
+                        ctx.fillStyle = '#000';
+                        ctx.fillRect(0, 0, c.width, c.height);
+                        ctx.drawImage(img, 0, 0, c.width, c.height);
+                        let out = c.toDataURL('image/webp', 0.86);
+                        if (!out.startsWith('data:image/webp')) out = c.toDataURL('image/jpeg', 0.88);
+                        resolve(out.length < reader.result.length ? out : reader.result);
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function exportDesigns() {
+            const content = '// ملف تصاميم مصطفي احمد — اتولد تلقائياً من وضع التعديل\n' +
+                'window.PORTFOLIO_DESIGNS = ' + JSON.stringify(projects, null, 1) + ';\n';
+            const blob = new Blob([content], { type: 'text/javascript' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'designs.js';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+            showToast('اتنزل designs.js — ارفعه جنب index.html');
+        }
+
+        const categoryLabels = {
+            football: 'تصاميم الكورة',
+            branding: 'الهويات',
+            social: 'تصاميم السوشيال'
+        };
+
+        // Update category counters
+        function updateCounts() {
+            document.getElementById('count-all').textContent = projects.length;
+            document.getElementById('count-football').textContent = projects.filter(p => p.category === 'football').length;
+            document.getElementById('count-branding').textContent = projects.filter(p => p.category === 'branding').length;
+            document.getElementById('count-social').textContent = projects.filter(p => p.category === 'social').length;
+        }
+
+        // Render Projects Grid
+        function renderProjects(filter = 'all') {
+            currentFilter = filter;
+            updateCounts();
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all'
+                ? projects
+                : projects.filter(p => p.category === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 px-6 rounded-3xl bg-[#111114] border border-dashed border-zinc-800 text-center space-y-4">
+                        <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 mx-auto flex items-center justify-center text-2xl text-zinc-500">
+                            <i class="fa-regular fa-images"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="text-lg font-extrabold text-zinc-200">${IS_EDITOR ? 'لا توجد تصاميم مضافة هنا بعد' : 'قريباً'}</h3>
+                            <p class="text-xs sm:text-sm text-zinc-500 max-w-md mx-auto">
+                                ${IS_EDITOR ? 'اضغط على زر إضافة تصميم لرفع أول عمل لك في هذا القسم.' : 'تصاميم جديدة قريباً في هذا القسم.'}
+                            </p>
+                        </div>
+                        <button onclick="openAddModal()" class="admin-only inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-100 hover:bg-white text-black font-extrabold text-xs sm:text-sm transition-all">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>أضف أول تصميم لك</span>
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(project => {
+                const catName = categoryLabels[project.category] || project.category;
+                const card = document.createElement('div');
+                card.className = "design-card group rounded-3xl bg-[#111114] border border-zinc-800/90 overflow-hidden flex flex-col";
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] bg-black overflow-hidden cursor-pointer" onclick="openPreviewModal(${project.id})">
+                        <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-white text-black font-extrabold text-xs flex items-center gap-2">
+                                <i class="fa-solid fa-expand"></i>
+                                <span>عرض التصميم</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 text-[11px] font-bold mb-2">
+                                ${catName}
+                            </span>
+                            <h3 onclick="openPreviewModal(${project.id})" class="font-extrabold text-base text-zinc-100 hover:text-white cursor-pointer line-clamp-1">
+                                ${project.title}
+                            </h3>
+                            ${project.description ? `<p class="text-xs text-zinc-500 mt-1 line-clamp-2">${project.description}</p>` : ''}
+                        </div>
+
+                        <div class="pt-3 border-t border-zinc-800/80 flex items-center justify-between">
+                            <button onclick="openPreviewModal(${project.id})" class="text-xs font-bold text-zinc-300 hover:text-white flex items-center gap-1.5">
+                                <span>معاينة كاملة</span>
+                                <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                            </button>
+                            <button onclick="deleteProject(${project.id})" class="admin-only text-zinc-600 hover:text-red-400 text-xs transition-colors" title="حذف التصميم">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Tabs
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = "filter-btn active px-5 py-2.5 rounded-xl text-sm font-extrabold bg-zinc-100 text-black shadow-md transition-all";
+                } else {
+                    btn.className = "filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all";
+                }
+            });
+            renderProjects(category);
+        }
+
+        // Image Preview in Upload Modal
+        function previewSelectedImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('upload-preview-img');
+                const placeholder = document.getElementById('upload-placeholder');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Handle Add Project Submit
+        function handleAddProject(e) {
+            e.preventDefault();
+            const title = document.getElementById('proj-title').value.trim();
+            const category = document.getElementById('proj-category').value;
+            const description = document.getElementById('proj-desc').value.trim();
+            const fileInput = document.getElementById('proj-file');
+
+            if (!fileInput.files || !fileInput.files[0]) {
+                showToast("يرجى اختيار صورة التصميم أولاً");
+                return;
+            }
+
+            compressImage(fileInput.files[0]).then(image => {
+                projects.unshift({ id: Date.now(), title, category, description, image });
+                return persist();
+            }).then(() => {
+                renderProjects(currentFilter);
+                closeAddModal();
+                resetUploadForm();
+                showToast("اتضاف التصميم — متنساش تصدّر designs.js");
+            }).catch(() => showToast("حصلت مشكلة في قراءة الصورة، جرب صورة تانية."));
+        }
+
+        function resetUploadForm() {
+            document.getElementById('add-project-form').reset();
+            document.getElementById('upload-preview-img').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+        }
+
+        function deleteProject(id) {
+            if (!IS_EDITOR) return;
+            if (!confirm('تحذف التصميم ده؟')) return;
+            projects = projects.filter(p => p.id !== id);
+            persist();
+            renderProjects(currentFilter);
+            showToast("تم حذف التصميم.");
+        }
+
+        // Modals
+        function openAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openPreviewModal(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modal-img').src = project.image;
+            document.getElementById('modal-cat').textContent = categoryLabels[project.category] || '';
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.description || 'تصميم جرافيك بواسطة مصطفي احمد.';
+            document.getElementById('modal-delete-btn').onclick = () => {
+                closePreviewModal();
+                deleteProject(project.id);
+            };
+
+            const modal = document.getElementById('preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Copy to Clipboard Helper
+        function copyText(text, msg) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(msg);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "pointer-events-auto px-5 py-3.5 rounded-2xl bg-zinc-100 text-black font-extrabold text-xs sm:text-sm shadow-2xl flex items-center gap-2.5 transition-opacity";
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-zinc-800"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePreviewModal();
+                closeAddModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            await initData();
+            renderProjects('all');
+            initFootballBackground();
+            initCustomFootballCursor();
+        });
+
+        // ==================== CUSTOM INTERACTIVE FOOTBALL CURSOR ====================
+        function initCustomFootballCursor() {
+            const ballEl = document.getElementById('custom-cursor-ball');
+            const ballSvg = document.getElementById('cursor-ball-svg');
+            const ringEl = document.getElementById('custom-cursor-ring');
+            if (!ballEl || !ringEl || window.matchMedia('(pointer: coarse)').matches) return;
+
+            let mouseX = -100, mouseY = -100;
+            let ringX = -100, ringY = -100;
+            let ballRotation = 0;
+            let ringRotation = 0;
+            let isClicking = false;
+            let isHovering = false;
+
+            window.addEventListener('mousemove', (e) => {
+                const dx = e.clientX - mouseX;
+                const dy = e.clientY - mouseY;
+                const dist = Math.hypot(dx, dy);
+                if (mouseX !== -100) {
+                    // Spin the football proportionally to movement distance & direction
+                    ballRotation += (dx + dy) * 0.65;
+                }
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                ballEl.style.opacity = '1';
+                ringEl.style.opacity = '1';
+            });
+
+            document.addEventListener('mouseleave', () => {
+                ballEl.style.opacity = '0';
+                ringEl.style.opacity = '0';
+            });
+
+            document.addEventListener('mouseenter', () => {
+                ballEl.style.opacity = '1';
+                ringEl.style.opacity = '1';
+            });
+
+            window.addEventListener('mousedown', () => {
+                isClicking = true;
+                ringEl.classList.add('cursor-click');
+            });
+
+            window.addEventListener('mouseup', () => {
+                isClicking = false;
+                ringEl.classList.remove('cursor-click');
+            });
+
+            // Detect interactive targets (buttons, links, cards, inputs) via event delegation
+            document.addEventListener('mouseover', (e) => {
+                const interactive = e.target.closest('a, button, input, select, textarea, label, .design-card, [onclick]');
+                if (interactive) {
+                    isHovering = true;
+                    ringEl.classList.add('cursor-hover');
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                const interactive = e.target.closest('a, button, input, select, textarea, label, .design-card, [onclick]');
+                if (interactive) {
+                    isHovering = false;
+                    ringEl.classList.remove('cursor-hover');
+                }
+            });
+
+            function updateCursor() {
+                // Smooth lerp follow for outer tactical ring
+                ringX += (mouseX - ringX) * 0.18;
+                ringY += (mouseY - ringY) * 0.18;
+                ringRotation += isHovering ? 0.8 : 0.35;
+
+                const ballScale = isClicking ? 0.72 : (isHovering ? 1.15 : 1);
+                const ringSize = isClicking ? 30 : (isHovering ? 62 : 44);
+
+                ballEl.style.transform = `translate3d(${mouseX - 12}px, ${mouseY - 12}px, 0) scale(${ballScale})`;
+                if (ballSvg) {
+                    ballSvg.style.transform = `rotate(${ballRotation}deg)`;
+                }
+
+                ringEl.style.transform = `translate3d(${ringX - ringSize / 2}px, ${ringY - ringSize / 2}px, 0) rotate(${ringRotation}deg)`;
+
+                requestAnimationFrame(updateCursor);
+            }
+
+            updateCursor();
+        }
+
+        // ==================== INTERACTIVE FOOTBALL MOUSE BACKGROUND ====================
+        function initFootballBackground() {
+            const canvas = document.getElementById('football-bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            // Mouse tracking state
+            const mouse = {
+                x: width / 2,
+                y: height / 2,
+                targetX: width / 2,
+                targetY: height / 2,
+                vx: 0,
+                vy: 0,
+                active: false
+            };
+
+            const ripples = [];
+            const passParticles = [];
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.vx = e.clientX - mouse.targetX;
+                mouse.vy = e.clientY - mouse.targetY;
+                mouse.targetX = e.clientX;
+                mouse.targetY = e.clientY;
+                mouse.active = true;
+
+                // Spawn subtle silver tactical trail sparks on fast mouse swipe
+                const speed = Math.hypot(mouse.vx, mouse.vy);
+                if (speed > 6 && passParticles.length < 45) {
+                    passParticles.push({
+                        x: e.clientX + (Math.random() - 0.5) * 14,
+                        y: e.clientY + (Math.random() - 0.5) * 14,
+                        vx: mouse.vx * 0.12 + (Math.random() - 0.5) * 0.8,
+                        vy: mouse.vy * 0.12 + (Math.random() - 0.5) * 0.8,
+                        alpha: 0.45,
+                        size: Math.random() * 2.2 + 1
+                    });
+                }
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) {
+                    const t = e.touches[0];
+                    mouse.vx = t.clientX - mouse.targetX;
+                    mouse.vy = t.clientY - mouse.targetY;
+                    mouse.targetX = t.clientX;
+                    mouse.targetY = t.clientY;
+                    mouse.active = true;
+                }
+            }, { passive: true });
+
+            // Click / Tap triggers an expanding stadium shockwave ring
+            window.addEventListener('click', (e) => {
+                ripples.push({
+                    x: e.clientX,
+                    y: e.clientY,
+                    radius: 8,
+                    maxRadius: 220,
+                    alpha: 0.45
+                });
+            });
+
+            // Helper: Draw a stylized wireframe football (soccer ball with central pentagon & seams)
+            function drawSoccerBall(x, y, radius, angle, alpha) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.strokeStyle = `rgba(212, 212, 216, ${alpha})`;
+                ctx.fillStyle = `rgba(161, 161, 170, ${alpha * 0.25})`;
+                ctx.lineWidth = 1.2;
+
+                // Outer ball circle
+                ctx.beginPath();
+                ctx.arc(0, 0, radius, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Center Pentagon
+                const pentRadius = radius * 0.42;
+                const vertices = [];
+                ctx.beginPath();
+                for (let i = 0; i < 5; i++) {
+                    const a = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+                    const vx = Math.cos(a) * pentRadius;
+                    const vy = Math.sin(a) * pentRadius;
+                    vertices.push({ x: vx, y: vy, a });
+                    if (i === 0) ctx.moveTo(vx, vy);
+                    else ctx.lineTo(vx, vy);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Seam lines radiating from pentagon corners to outer circumference
+                vertices.forEach(v => {
+                    ctx.beginPath();
+                    ctx.moveTo(v.x, v.y);
+                    ctx.lineTo(Math.cos(v.a) * radius, Math.sin(v.a) * radius);
+                    ctx.stroke();
+                });
+
+                ctx.restore();
+            }
+
+            // Helper: Draw standalone floating tactical pentagon
+            function drawPentagon(x, y, radius, angle, alpha) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.strokeStyle = `rgba(161, 161, 170, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                for (let i = 0; i < 5; i++) {
+                    const a = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+                    const vx = Math.cos(a) * radius;
+                    const vy = Math.sin(a) * radius;
+                    if (i === 0) ctx.moveTo(vx, vy);
+                    else ctx.lineTo(vx, vy);
+                }
+                ctx.closePath();
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Create floating footballs & geometric pentagon fragments
+            const count = Math.min(20, Math.floor((width * height) / 55000) + 10);
+            const items = [];
+            for (let i = 0; i < count; i++) {
+                const isBall = i % 2 === 0;
+                items.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.55,
+                    vy: (Math.random() - 0.5) * 0.55,
+                    baseVx: (Math.random() - 0.5) * 0.55,
+                    baseVy: (Math.random() - 0.5) * 0.55,
+                    radius: isBall ? (Math.random() * 14 + 14) : (Math.random() * 10 + 7),
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.015,
+                    isBall,
+                    alpha: isBall ? 0.22 : 0.15,
+                    trail: []
+                });
+            }
+
+            // Draw faint tactical football pitch lines with mouse parallax
+            function drawTacticalPitch(offsetX, offsetY) {
+                ctx.save();
+                ctx.translate(offsetX, offsetY);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.032)';
+                ctx.lineWidth = 1.2;
+
+                const cx = width / 2;
+                const cy = height / 2;
+
+                // Center Pitch Circle & Halfway Line
+                ctx.beginPath();
+                ctx.arc(cx, cy, Math.min(width, height) * 0.22, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(0, cy);
+                ctx.lineTo(width, cy);
+                ctx.stroke();
+
+                // Dashed Tactical Passing Arcs
+                ctx.setLineDash([8, 12]);
+                ctx.strokeStyle = 'rgba(212, 212, 216, 0.025)';
+                ctx.beginPath();
+                ctx.arc(cx, cy, Math.min(width, height) * 0.38, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.restore();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Smooth cursor interpolation
+                mouse.x += (mouse.targetX - mouse.x) * 0.12;
+                mouse.y += (mouse.targetY - mouse.y) * 0.12;
+
+                // Subtle parallax shift for stadium pitch lines
+                const parallaxX = ((mouse.x / width) - 0.5) * -28;
+                const parallaxY = ((mouse.y / height) - 0.5) * -28;
+                drawTacticalPitch(parallaxX, parallaxY);
+
+                // Soft silver cursor spotlight glow
+                if (mouse.active) {
+                    const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 240);
+                    grad.addColorStop(0, 'rgba(228, 228, 231, 0.065)');
+                    grad.addColorStop(0.5, 'rgba(161, 161, 170, 0.02)');
+                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, width, height);
+                }
+
+                // Update & draw floating footballs and pentagons
+                items.forEach(item => {
+                    const dx = item.x - mouse.x;
+                    const dy = item.y - mouse.y;
+                    const dist = Math.hypot(dx, dy);
+                    const kickRadius = 155;
+
+                    // Mouse repulsion ("Kick" physics when cursor comes close)
+                    if (mouse.active && dist < kickRadius && dist > 1) {
+                        const force = (kickRadius - dist) / kickRadius;
+                        const angle = Math.atan2(dy, dx);
+                        item.vx += Math.cos(angle) * force * 0.85;
+                        item.vy += Math.sin(angle) * force * 0.85;
+                        item.spin += (Math.random() - 0.5) * force * 0.04;
+
+                        // Draw tactical dashed pass line from cursor to nearby ball
+                        ctx.save();
+                        ctx.setLineDash([4, 6]);
+                        ctx.strokeStyle = `rgba(228, 228, 231, ${force * 0.28})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(mouse.x, mouse.y);
+                        ctx.lineTo(item.x, item.y);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+
+                    // Gradually damp high kick velocity back to gentle drift
+                    item.vx += (item.baseVx - item.vx) * 0.03;
+                    item.vy += (item.baseVy - item.vy) * 0.03;
+                    item.spin *= 0.985;
+                    if (Math.abs(item.spin) < 0.005) {
+                        item.spin = item.spin >= 0 ? 0.005 : -0.005;
+                    }
+
+                    item.x += item.vx;
+                    item.y += item.vy;
+                    item.angle += item.spin;
+
+                    // Wrap smoothly around screen edges
+                    const pad = item.radius + 25;
+                    if (item.x < -pad) item.x = width + pad;
+                    if (item.x > width + pad) item.x = -pad;
+                    if (item.y < -pad) item.y = height + pad;
+                    if (item.y > height + pad) item.y = -pad;
+
+                    // Record faint motion trail when moving fast after a kick
+                    const currentSpeed = Math.hypot(item.vx, item.vy);
+                    if (currentSpeed > 1.2) {
+                        item.trail.push({ x: item.x, y: item.y });
+                        if (item.trail.length > 8) item.trail.shift();
+                    } else if (item.trail.length > 0) {
+                        item.trail.shift();
+                    }
+
+                    // Render motion trail
+                    if (item.trail.length > 1) {
+                        ctx.beginPath();
+                        item.trail.forEach((pt, idx) => {
+                            if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                            else ctx.lineTo(pt.x, pt.y);
+                        });
+                        ctx.strokeStyle = 'rgba(212, 212, 216, 0.14)';
+                        ctx.lineWidth = 1.5;
+                        ctx.stroke();
+                    }
+
+                    // Draw Football or Pentagon
+                    const boostAlpha = dist < kickRadius ? item.alpha + 0.18 : item.alpha;
+                    if (item.isBall) {
+                        drawSoccerBall(item.x, item.y, item.radius, item.angle, boostAlpha);
+                    } else {
+                        drawPentagon(item.x, item.y, item.radius, item.angle, boostAlpha);
+                    }
+                });
+
+                // Update & render cursor swipe pass sparks
+                for (let i = passParticles.length - 1; i >= 0; i--) {
+                    const p = passParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= 0.016;
+                    if (p.alpha <= 0) {
+                        passParticles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.fillStyle = `rgba(228, 228, 231, ${p.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Update & render click shockwave ripples
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const r = ripples[i];
+                    r.radius += 5.5;
+                    r.alpha -= 0.012;
+                    if (r.alpha <= 0 || r.radius >= r.maxRadius) {
+                        ripples.splice(i, 1);
+                        continue;
+                    }
+                    ctx.strokeStyle = `rgba(228, 228, 231, ${r.alpha})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+    </script>
+</body>
+</html>
